@@ -1,0 +1,158 @@
+To download hdfs data
+    Run in wsl after setup
+        hdfs dfs -copyToLocal hdfs://hdfs-namenode.default.svc.cluster.local:9000/data/LA_Crime_Data/LA_Crime_Data_2010_2019.csv ./mydata/LA_Crime_Data_2010_2019.csv
+        hdfs dfs -copyToLocal hdfs://hdfs-namenode.default.svc.cluster.local:9000/data/LA_Crime_Data/LA_Crime_Data_2020_2025.csv ./mydata/LA_Crime_Data_2010_2019.csv
+        hdfs dfs -copyToLocal hdfs://hdfs-namenode.default.svc.cluster.local:9000/data/LA_Census_Blocks_2020.geojson ./mydata/LA_Census_Blocks_2020.geojson
+        hdfs dfs -copyToLocal hdfs://hdfs-namenode.default.svc.cluster.local:9000/data/LA_Census_Blocks_2020_fields.csv ./mydata/LA_Census_Blocks_2020_fields.csv
+        hdfs dfs -copyToLocal hdfs://hdfs-namenode.default.svc.cluster.local:9000/data/LA_income_2021.csv ./mydata/LA_income_2021.csv
+        hdfs dfs -copyToLocal hdfs://hdfs-namenode.default.svc.cluster.local:9000/data/LA_Police_Stations.csv ./mydata/LA_Police_Stations.csv
+
+To copy exercise code to remote
+    hdfs dfs -mkdir -p /user/$DSML_USER/code/Ergasia
+    hdfs dfs -chmod 700 /user/$DSML_USER/code/Ergasia
+    hdfs dfs -put -f code/Ergasia/* /user/$DSML_USER/code/Ergasia/
+    hdfs dfs -ls /user/$DSML_USER/code/Ergasia
+
+To update code in remote only 
+    hdfs dfs -put -f code/Ergasia/* /user/$DSML_USER/code/Ergasia/
+
+To copy data to remote
+    hdfs dfs -mkdir -p /user/$DSML_USER/mydata
+    hdfs dfs -chmod 700 /user/$DSML_USER/mydata
+    hdfs dfs -put -f mydata/* /user/$DSML_USER/mydata/
+    hdfs dfs -ls /user/$DSML_USER/mydata
+
+To Run IN order 
+
+Query 1 
+ 
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q1_RDD.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q1_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q1_DF_UDF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+Query 2
+
+spark-submit \
+--conf spark.executor.instances=4 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q2_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=4 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q2_SQL.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+Query 3
+
+spark-submit \
+--conf spark.executor.instances=3 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q3_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=3 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q3_RDD.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+
+Query 4
+
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q4_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=2 \
+--conf spark.executor.memory=4g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q4_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=4 \
+--conf spark.executor.memory=8g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q4_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=4 \
+--conf spark.executor.cores=2 \
+--conf spark.executor.memory=4g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q4_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=8 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q4_DF.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+
+Parquet Test
+
+spark-submit \
+--conf spark.executor.instances=2 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q4_DF_Parquet.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+Hint Test 
+
+spark-submit \
+--conf spark.executor.instances=3 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q3_DF_HINT_BROADCAST.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=3 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q3_DF_HINT_MERGE.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=3 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q3_DF_HINT_SHUFFLE_HASH.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER
+
+spark-submit \
+--conf spark.executor.instances=3 \
+--conf spark.executor.cores=1 \
+--conf spark.executor.memory=2g \
+hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER/code/Ergasia/Q3_DF_HINT_SHUFFLE_REPLICATE_NL.py \
+--base-path hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/$DSML_USER

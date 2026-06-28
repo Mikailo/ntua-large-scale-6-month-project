@@ -1,0 +1,13 @@
+spark.master                                   k8s://https://termi7.cslab.ece.ntua.gr:6443
+spark.submit.deployMode                        cluster
+spark.kubernetes.namespace                     mkontoulis-priv
+spark.kubernetes.authenticate.driver.serviceAccountName spark
+spark.kubernetes.container.image               apache/spark:3.5.8-scala2.12-java11-python3-ubuntu
+spark.executor.instances                       1
+spark.kubernetes.submission.waitAppCompletion  false
+spark.kubernetes.driverEnv.HADOOP_USER_NAME    mkontoulis
+spark.executorEnv.HADOOP_USER_NAME             mkontoulis
+spark.kubernetes.file.upload.path              hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/mkontoulis/.spark-upload
+spark.eventLog.enabled                         true
+spark.eventLog.dir                             hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/mkontoulis/logs
+spark.history.fs.logDirectory                  hdfs://hdfs-namenode.default.svc.cluster.local:9000/user/mkontoulis/logs
